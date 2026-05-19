@@ -11,7 +11,7 @@ export default function BancoProvider(props: Vista) {
   function depositar() {
     setSaldo(saldo + 500);
     setTransacciones([...transacciones, {
-      id: Date.now(),
+      id: transacciones.length + 1,
       monto: 500,
       descripcion: 'Depósito'
     }]);
@@ -20,7 +20,7 @@ export default function BancoProvider(props: Vista) {
   function retirar() {
     setSaldo(saldo - 200);
     setTransacciones([...transacciones, {
-      id: Date.now(),
+      id: transacciones.length + 1,
       monto: 200,
       descripcion: 'Retiro'
     }]);
@@ -28,7 +28,10 @@ export default function BancoProvider(props: Vista) {
 
   function transferir(transaccion: Transaccion) {
     setSaldo(saldo - transaccion.monto);
-    setTransacciones([...transacciones, transaccion]);
+    setTransacciones([...transacciones, {
+      ...transaccion,
+      id: transacciones.length + 1
+    }]);
   }
 
   return (
