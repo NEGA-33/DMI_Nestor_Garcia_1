@@ -1,31 +1,43 @@
-import { useContext, useState } from 'react'
-import { Vista } from '../models/Vista'
-import { BancoContext } from '../context/BancoContext'
-import { Transaccion } from '../models/Transaccion'
+import { useContext, useState } from 'react';
+import { Vista } from '../models/Vista';
+import { BancoContext } from '../context/BancoContext';
+import { Transaccion } from '../models/Transaccion';
 
 export default function BancoProvider(props: Vista) {
 
   const [saldo, setSaldo] = useState(10000);
   const [transacciones, setTransacciones] = useState<Transaccion[]>([]);
 
-  function depositar(transaccion: Transaccion) {
-    setSaldo(saldo + 500);  
-    setTransacciones([...transacciones, transaccion]); 
+  function depositar() {
+    setSaldo(saldo + 500);
+    setTransacciones([...transacciones, {
+      id: Date.now(),
+      monto: 500,
+      descripcion: 'Depósito'
+    }]);
+  }
+
+  function retirar() {
+    setSaldo(saldo - 200);
+    setTransacciones([...transacciones, {
+      id: Date.now(),
+      monto: 200,
+      descripcion: 'Retiro'
+    }]);
   }
 
   function transferir(transaccion: Transaccion) {
-    setSaldo(saldo - transaccion.monto);  
-    setTransacciones([...transacciones, transaccion]); 
+    setSaldo(saldo - transaccion.monto);
+    setTransacciones([...transacciones, transaccion]);
   }
 
   return (
-    <BancoContext.Provider value={{ saldo, transacciones, depositar, transferir }}>
+    <BancoContext.Provider value={{ saldo, transacciones, depositar, retirar, transferir }}>
       {props.children}
     </BancoContext.Provider>
-  )
+  );
 }
 
-// El atajo para consumir — igual que useContextPersona() del ejercicio
 export function useBancoContext() {
   return useContext(BancoContext);
 }

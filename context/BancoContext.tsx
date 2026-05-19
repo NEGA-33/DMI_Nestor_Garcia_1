@@ -4,6 +4,7 @@ import { Transaccion } from "../models/Transaccion";
 export const BancoContext = createContext({
     saldo: 10000,
     transacciones: [] as Transaccion[],
-    depositar: (transacciones: Transaccion) => {},
+    depositar: () => {},
+    retirar: () => {},
     transferir: (transacciones: Transaccion) => {}
 })
