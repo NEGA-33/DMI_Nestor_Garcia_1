@@ -1,12 +1,17 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import BancoProvider from './providers/BancoProvider';
+import Navegacion from './componets/Navegacion';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    
+      
+      <BancoProvider>
+        <Navegacion />
+      </BancoProvider>
+      
+    
   );
 }
 
